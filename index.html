@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>홍길동 | AI·데이터 엔지니어</title>
+<meta name="description" content="아이디어를 현실로 만드는 AI·데이터 엔지니어 홍길동의 포트폴리오">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0b1f; --bg2:#15122e; --card:#1c1840; --text:#f4f2ff; --muted:#b4afd6;
+  --pink:#ff3d81; --yellow:#ffd23f; --cyan:#27e1ff; --violet:#7c4dff;
+  --grad:linear-gradient(135deg,var(--pink),var(--violet) 55%,var(--cyan));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,100% - 40px);margin:0 auto}
+section{padding:96px 0}
+.eyebrow{font-family:'Space Grotesk',sans-serif;color:var(--yellow);letter-spacing:.2em;text-transform:uppercase;font-size:.85rem;font-weight:700}
+h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;line-height:1.2;margin:8px 0 40px}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-block;padding:14px 28px;border-radius:999px;font-weight:700;transition:.25s}
+.btn.primary{background:var(--grad);color:#fff;box-shadow:0 10px 30px rgba(255,61,129,.35)}
+.btn.primary:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(255,61,129,.5)}
+.btn.ghost{border:2px solid var(--muted);color:var(--text)}
+.btn.ghost:hover{border-color:var(--yellow);color:var(--yellow)}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;backdrop-filter:blur(14px);background:rgba(13,11,31,.7);border-bottom:1px solid rgba(255,255,255,.06)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-family:'Space Grotesk';font-weight:700;font-size:1.25rem}
+.logo span{color:var(--pink)}
+nav ul{display:flex;gap:24px;list-style:none;font-size:.92rem;color:var(--muted)}
+nav ul a:hover{color:var(--yellow)}
+@media(max-width:760px){nav ul{display:none}}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:110px;position:relative;
+  background:radial-gradient(circle at 80% 20%,rgba(124,77,255,.4),transparent 45%),radial-gradient(circle at 10% 90%,rgba(255,61,129,.25),transparent 40%)}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
+.hero .tag{display:inline-block;background:rgba(255,210,63,.12);color:var(--yellow);border:1px solid rgba(255,210,63,.4);padding:6px 16px;border-radius:999px;font-size:.85rem;font-weight:700;margin-bottom:20px}
+.hero h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:900;line-height:1.1;margin-bottom:20px}
+.hero p{color:var(--muted);font-size:1.1rem;max-width:520px;margin-bottom:32px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.portrait{position:relative}
+.portrait::before{content:"";position:absolute;inset:-14px;background:var(--grad);border-radius:36px;transform:rotate(5deg);opacity:.9}
+.portrait img{position:relative;background:var(--card);min-height:300px;border-radius:28px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.badge{position:absolute;z-index:2;white-space:nowrap;background:var(--yellow);color:#1a1530;font-weight:900;padding:10px 18px;border-radius:14px;font-size:.9rem;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.badge.b1{left:-24px;bottom:40px;transform:rotate(-6deg)}
+.badge.b2{right:-14px;top:30px;background:var(--cyan);transform:rotate(5deg)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.portrait{max-width:380px;margin:20px auto 0}}
+
+/* stats */
+.stats{padding:0}
+.stats .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:-40px 0 40px;position:relative;z-index:3}
+.stat{background:var(--card);border-radius:22px;padding:28px 20px;text-align:center;border:1px solid rgba(255,255,255,.07)}
+.stat b{display:block;font-family:'Space Grotesk';font-size:2.6rem;line-height:1.1}
+.stat:nth-child(1) b{color:var(--pink)}.stat:nth-child(2) b{color:var(--yellow)}.stat:nth-child(3) b{color:var(--cyan)}.stat:nth-child(4) b{color:#9d7bff}
+.stat span{color:var(--muted);font-size:.9rem}
+@media(max-width:760px){.stats .grid{grid-template-columns:repeat(2,1fr)}}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:center}
+.about img{border-radius:28px;aspect-ratio:4/3;object-fit:cover;width:100%;box-shadow:16px 16px 0 var(--violet)}
+.about p{color:var(--muted);margin-bottom:16px}
+.about p strong{color:var(--text)}
+@media(max-width:860px){.about .wrap{grid-template-columns:1fr}}
+
+/* services */
+.services{background:var(--bg2)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:var(--card);border-radius:24px;padding:32px 26px;border:1px solid rgba(255,255,255,.07);transition:.3s}
+.card:hover{transform:translateY(-8px);border-color:var(--pink)}
+.card .ico{font-size:2.2rem;width:64px;height:64px;display:grid;place-items:center;border-radius:18px;background:rgba(255,255,255,.06);margin-bottom:18px}
+.card h3{font-size:1.2rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.95rem}
+
+/* skills */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.skill{background:var(--card);border-radius:20px;padding:26px}
+.skill h3{margin-bottom:18px;font-size:1.05rem;color:var(--yellow)}
+.bar{margin-bottom:14px}
+.bar div{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:6px}
+.bar i{display:block;height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar i::after{content:"";display:block;height:100%;width:var(--w);background:var(--grad);border-radius:99px}
+
+/* projects */
+.projects{background:var(--bg2)}
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.proj{background:var(--card);border-radius:26px;overflow:hidden;transition:.3s;border:1px solid rgba(255,255,255,.07)}
+.proj:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(124,77,255,.3)}
+.proj img{aspect-ratio:16/10;object-fit:cover;width:100%;transition:.5s}
+.proj:hover img{transform:scale(1.05)}
+.proj .im{overflow:hidden}
+.proj .body{padding:24px}
+.proj h3{font-size:1.3rem;margin-bottom:6px}
+.proj p{color:var(--muted);font-size:.95rem;margin-bottom:14px}
+.chips span{display:inline-block;font-size:.78rem;font-weight:700;padding:4px 12px;border-radius:99px;margin:0 6px 6px 0;background:rgba(39,225,255,.12);color:var(--cyan)}
+.proj .res{color:var(--yellow);font-weight:700;font-size:.9rem;margin-bottom:12px}
+@media(max-width:760px){.proj-grid{grid-template-columns:1fr}}
+
+/* timeline */
+.timeline{position:relative;padding-left:34px;max-width:780px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:3px;background:var(--grad);border-radius:3px}
+.tl{position:relative;margin-bottom:34px}
+.tl::before{content:"";position:absolute;left:-34px;top:6px;width:19px;height:19px;border-radius:50%;background:var(--bg);border:4px solid var(--pink)}
+.tl time{font-family:'Space Grotesk';color:var(--cyan);font-weight:700;font-size:.9rem}
+.tl h3{font-size:1.2rem}
+.tl p{color:var(--muted);font-size:.95rem}
+
+/* testimonials */
+.testimonials{background:var(--bg2)}
+.t-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+.quote{background:var(--card);border-radius:24px;padding:30px;position:relative}
+.quote::before{content:"“";position:absolute;top:6px;right:22px;font-size:5rem;color:var(--pink);opacity:.5;font-family:serif;line-height:1}
+.quote p{margin-bottom:22px;color:#e4e0ff}
+.who{display:flex;align-items:center;gap:14px}
+.who img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:3px solid var(--yellow)}
+.who b{display:block;line-height:1.3}.who span{color:var(--muted);font-size:.85rem}
+
+/* talks */
+.talk{display:flex;gap:18px;align-items:center;padding:20px 24px;background:var(--card);border-radius:18px;margin-bottom:12px;transition:.25s}
+.talk:hover{transform:translateX(8px);background:#241f55}
+.talk .k{flex:none;font-size:.75rem;font-weight:900;padding:5px 12px;border-radius:99px;background:var(--pink);color:#fff}
+.talk .k.s{background:var(--yellow);color:#1a1530}
+.talk div{flex:1}.talk b{display:block}.talk small{color:var(--muted)}
+.talk em{color:var(--muted);font-style:normal;font-size:.85rem}
+
+/* contact */
+.contact{text-align:center;background:var(--grad);color:#fff;border-radius:40px;padding:72px 24px;margin:0 auto}
+.contact h2{margin-bottom:14px}
+.contact p{max-width:560px;margin:0 auto 32px;opacity:.95}
+.contact .btn{background:#fff;color:#1a1530;font-size:1.05rem}
+.contact .btn:hover{transform:translateY(-3px);background:var(--yellow)}
+.contact .btn.line{background:transparent;color:#fff;border:2px solid #fff;margin-left:8px}
+.contact .btn.line:hover{background:#fff;color:#1a1530}
+.links{margin-top:28px;display:flex;gap:22px;justify-content:center;flex-wrap:wrap;font-weight:700}
+.links a{text-decoration:underline;text-underline-offset:4px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:40px 0}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a href="#top" class="logo">HONG<span>.</span>GD</a>
+  <ul>
+    <li><a href="#about">소개</a></li><li><a href="#services">서비스</a></li><li><a href="#skills">기술</a></li>
+    <li><a href="#projects">프로젝트</a></li><li><a href="#career">경력</a></li><li><a href="#talks">강연·글</a></li><li><a href="#contact">문의</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <span class="tag">AI · DATA ENGINEER · 8+ YEARS</span>
+    <h1>아이디어를<br><span class="grad">현실로 만드는</span><br>사람, 홍길동</h1>
+    <p>데이터 파이프라인부터 AI 서비스까지. 8년간 쌓아온 경험으로 비즈니스 문제를 실제로 작동하는 제품으로 바꿉니다.</p>
+    <div class="cta">
+      <a href="#contact" class="btn primary">미팅 예약하기 →</a>
+      <a href="#projects" class="btn ghost">프로젝트 보기</a>
+    </div>
+  </div>
+  <div class="portrait">
+    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80" alt="홍길동 프로필 사진">
+    <span class="badge b1">🚀 50+ 프로젝트 런칭</span>
+    <span class="badge b2">🤖 AI × Data</span>
+  </div>
+</div></header>
+
+<div class="stats"><div class="wrap"><div class="grid">
+  <div class="stat"><b>8+</b><span>년 실무 경력</span></div>
+  <div class="stat"><b>50+</b><span>완료 프로젝트</span></div>
+  <div class="stat"><b>30+</b><span>협업 고객사</span></div>
+  <div class="stat"><b>98%</b><span>고객 재의뢰율</span></div>
+</div></div></div>
+
+<section class="about" id="about"><div class="wrap">
+  <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80" alt="팀과 협업하는 모습">
+  <div>
+    <div class="eyebrow">About</div>
+    <h2>기술은 <span class="grad">도구</span>,<br>목적은 <span class="grad">성과</span>입니다.</h2>
+    <p>안녕하세요, <strong>AI·데이터 엔지니어 홍길동</strong>입니다. 스타트업부터 대기업까지, 데이터를 수집·정제하고 모델을 만들어 실제 서비스에 녹이는 일을 8년째 하고 있습니다.</p>
+    <p>저는 화려한 기술보다 <strong>고객의 문제를 정확히 해결하는 것</strong>을 먼저 생각합니다. 아이디어 단계부터 함께 고민하고, 빠르게 검증하고, 안정적으로 운영까지 책임집니다.</p>
+    <p>함께 일하는 사람들이 "이 사람과 하면 일이 된다"고 말해주는 것이 제 가장 큰 자랑입니다.</p>
+  </div>
+</div></section>
+
+<section class="services" id="services"><div class="wrap">
+  <div class="eyebrow">Services</div>
+  <h2>이런 일을 <span class="grad">해드립니다</span></h2>
+  <div class="cards">
+    <div class="card"><div class="ico">🤖</div><h3>AI 서비스 개발</h3><p>LLM·추천·예측 모델을 기획부터 배포까지 end-to-end로 구축합니다.</p></div>
+    <div class="card"><div class="ico">🔀</div><h3>데이터 파이프라인</h3><p>흩어진 데이터를 안정적으로 수집·정제하는 확장 가능한 구조를 설계합니다.</p></div>
+    <div class="card"><div class="ico">📊</div><h3>데이터 분석·대시보드</h3><p>의사결정에 바로 쓰이는 인사이트와 실시간 대시보드를 제공합니다.</p></div>
+    <div class="card"><div class="ico">🧭</div><h3>기술 컨설팅</h3><p>AI 도입 전략, 아키텍처 리뷰, 팀 교육까지 방향을 잡아드립니다.</p></div>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <div class="eyebrow">Tech Stack</div>
+  <h2>믿고 맡기는 <span class="grad">기술 스택</span></h2>
+  <div class="skills-grid">
+    <div class="skill"><h3>AI / ML</h3>
+      <div class="bar"><div><span>Python · PyTorch</span><span>95%</span></div><i style="--w:95%"></i></div>
+      <div class="bar"><div><span>LLM · RAG</span><span>90%</span></div><i style="--w:90%"></i></div>
+      <div class="bar"><div><span>MLOps</span><span>82%</span></div><i style="--w:82%"></i></div></div>
+    <div class="skill"><h3>Data Engineering</h3>
+      <div class="bar"><div><span>SQL · BigQuery</span><span>95%</span></div><i style="--w:95%"></i></div>
+      <div class="bar"><div><span>Spark · Airflow</span><span>88%</span></div><i style="--w:88%"></i></div>
+      <div class="bar"><div><span>Kafka · Streaming</span><span>80%</span></div><i style="--w:80%"></i></div></div>
+    <div class="skill"><h3>Cloud · Infra</h3>
+      <div class="bar"><div><span>AWS · GCP</span><span>90%</span></div><i style="--w:90%"></i></div>
+      <div class="bar"><div><span>Docker · Kubernetes</span><span>85%</span></div><i style="--w:85%"></i></div>
+      <div class="bar"><div><span>Terraform · CI/CD</span><span>78%</span></div><i style="--w:78%"></i></div></div>
+  </div>
+</div></section>
+
+<section class="projects" id="projects"><div class="wrap">
+  <div class="eyebrow">Selected Work</div>
+  <h2>대표 <span class="grad">프로젝트</span></h2>
+  <div class="proj-grid">
+    <article class="proj"><div class="im"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80" alt="데이터 대시보드"></div>
+      <div class="body"><h3>실시간 매출 예측 플랫폼</h3><div class="res">예측 정확도 +27% · 재고 비용 -18%</div>
+      <p>유통사의 판매 데이터를 실시간으로 분석해 수요를 예측하고 발주를 자동화한 플랫폼입니다.</p>
+      <div class="chips"><span>Python</span><span>Spark</span><span>BigQuery</span></div></div></article>
+    <article class="proj"><div class="im"><img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=80" alt="AI 이미지"></div>
+      <div class="body"><h3>사내 지식 검색 AI 챗봇</h3><div class="res">문의 응대 시간 -60%</div>
+      <p>RAG 기반으로 사내 문서를 학습해 직원의 질문에 즉시 답변하는 챗봇을 구축했습니다.</p>
+      <div class="chips"><span>LLM</span><span>RAG</span><span>FastAPI</span></div></div></article>
+    <article class="proj"><div class="im"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80" alt="회로 기판"></div>
+      <div class="body"><h3>제조 설비 이상 탐지 시스템</h3><div class="res">불량률 -35% · 다운타임 -42%</div>
+      <p>IoT 센서 데이터를 스트리밍 처리해 설비 고장을 사전에 감지하는 시스템입니다.</p>
+      <div class="chips"><span>Kafka</span><span>PyTorch</span><span>Kubernetes</span></div></div></article>
+    <article class="proj"><div class="im"><img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=900&q=80" alt="코드 화면"></div>
+      <div class="body"><h3>추천 엔진 &amp; 데이터 레이크</h3><div class="res">전환율 +19% · 월 10억 건 처리</div>
+      <p>대규모 로그를 통합하는 데이터 레이크와 개인화 추천 엔진을 설계·운영했습니다.</p>
+      <div class="chips"><span>AWS</span><span>Airflow</span><span>MLOps</span></div></div></article>
+  </div>
+</div></section>
+
+<section id="career"><div class="wrap">
+  <div class="eyebrow">Career</div>
+  <h2>걸어온 <span class="grad">길</span></h2>
+  <div class="timeline">
+    <div class="tl"><time>2023 — 현재</time><h3>프리랜서 AI·데이터 컨설턴트</h3><p>다수 기업의 AI 도입 및 데이터 플랫폼 구축을 주도. 30여 개 고객사와 협업.</p></div>
+    <div class="tl"><time>2020 — 2023</time><h3>리드 데이터 엔지니어 · ○○테크</h3><p>데이터 팀 8명 리드, 전사 데이터 레이크 구축 및 추천 시스템 고도화.</p></div>
+    <div class="tl"><time>2017 — 2020</time><h3>머신러닝 엔지니어 · △△솔루션즈</h3><p>수요 예측·이상 탐지 모델 개발, 모델 서빙 인프라 구축.</p></div>
+    <div class="tl"><time>2015 — 2017</time><h3>데이터 분석가 · □□리서치</h3><p>고객 행동 분석과 리포팅 자동화로 데이터 커리어 시작.</p></div>
+  </div>
+</div></section>
+
+<section class="testimonials"><div class="wrap">
+  <div class="eyebrow">Testimonials</div>
+  <h2>함께한 분들의 <span class="grad">이야기</span></h2>
+  <div class="t-grid">
+    <div class="quote"><p>복잡한 요구사항을 정확히 이해하고 기대 이상의 결과물을 약속한 일정에 전달해 주셨습니다. 다시 함께 일하고 싶은 파트너입니다.</p>
+      <div class="who"><img src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?auto=format&fit=crop&w=200&q=80" alt="고객 김OO"><div><b>김지현</b><span>○○커머스 CPO</span></div></div></div>
+    <div class="quote"><p>기술 이야기를 비전문가도 이해하게 설명해 주셔서 의사결정이 빨라졌습니다. 성과로 증명하는 분이에요.</p>
+      <div class="who"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80" alt="고객 이OO"><div><b>이서연</b><span>△△제조 팀장</span></div></div></div>
+    <div class="quote"><p>아이디어 단계부터 운영까지 책임지는 자세가 인상적이었습니다. 프로젝트 이후에도 꾸준히 도움을 받고 있습니다.</p>
+      <div class="who"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80" alt="고객 박OO"><div><b>박민준</b><span>□□스타트업 대표</span></div></div></div>
+  </div>
+</div></section>
+
+<section id="talks"><div class="wrap">
+  <div class="eyebrow">Talks &amp; Writing</div>
+  <h2>강연 &amp; <span class="grad">블로그</span></h2>
+  <a class="talk" href="#"><span class="k">강연</span><div><b>실무자를 위한 LLM 서비스 만들기</b><small>○○ 개발자 컨퍼런스 2026</small></div><em>2026.09</em></a>
+  <a class="talk" href="#"><span class="k">강연</span><div><b>데이터 팀은 어떻게 일해야 하는가</b><small>△△ 데이터 밋업</small></div><em>2026.04</em></a>
+  <a class="talk" href="#"><span class="k s">글</span><div><b>RAG 시스템 정확도를 2배 높인 5가지 방법</b><small>개인 블로그</small></div><em>2026.07</em></a>
+  <a class="talk" href="#"><span class="k s">글</span><div><b>8년차 엔지니어가 말하는 데이터 파이프라인 설계 원칙</b><small>개인 블로그</small></div><em>2026.02</em></a>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="contact">
+    <h2>당신의 아이디어,<br>같이 현실로 만들어볼까요?</h2>
+    <p>30분 무료 상담으로 프로젝트의 방향을 함께 잡아드립니다. 편하게 일정을 잡아주세요.</p>
+    <a class="btn" href="mailto:hello@example.com?subject=미팅 예약 문의">📅 미팅 예약하기</a>
+    <a class="btn line" href="mailto:hello@example.com">이메일 보내기</a>
+    <div class="links">
+      <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="#">Blog</a>
+      <a href="mailto:hello@example.com">hello@example.com</a>
+    </div>
+  </div>
+</div></section>
+
+<footer>© 2026 홍길동. All rights reserved. · Photos by Unsplash</footer>
+</body>
+</html>
